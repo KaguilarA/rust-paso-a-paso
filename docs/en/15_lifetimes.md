@@ -2,6 +2,8 @@
 
 [Español](../es/15_lifetimes.md) · [English](../en/15_lifetimes.md)
 
+[First time using Rust? Read lesson 00](00_start_here.md). Example comments explain statements and symbols where they appear.
+
 ## What you will learn
 
 Lifetimes describe relationships between references; they do not extend a value’s life. Here the result can only be used while both input borrows remain valid. The compiler often infers lifetimes, but this signature needs annotations.
@@ -18,18 +20,29 @@ cargo run --example 15_lifetimes
 ```
 
 ```rust
+// <'a> declares a lifetime; it ties the returned reference to a period valid for both inputs without extending them.
 fn longer<'a>(left: &'a str, right: &'a str) -> &'a str {
+    // Compare lengths in bytes; >= includes equality.
     if left.len() >= right.len() {
+        // Return the left reference without copying the text or taking ownership.
         left
+    // else chooses the alternative when the preceding condition is false.
     } else {
+        // Return the other reference; both branches must satisfy the signature’s lifetime.
         right
     }
 }
+// fn declares a function; main is the entry point; () means no parameters; { opens its body.
 fn main() {
+    // The first String lives in this main block and retains ownership.
     let first = String::from("Rust");
+    // The second String also lives until the end of this block.
     let second = String::from("ownership");
+    // Borrow both values; result may only be used while those borrows remain valid.
     let result = longer(&first, &second);
+    // assert_eq! compares its two arguments and panics if they differ. Here it documents and checks the expected result when main runs.
     assert_eq!(result, "ownership");
+    // println! is a macro: ! distinguishes its call from a function. It prints a line; {} formats values, {name} captures a binding, and {:?} uses Debug.
     println!("{result}");
 }
 ```

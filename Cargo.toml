@@ -1,3 +1,9 @@
+# ES: Este manifiesto configura el paquete; no es código Rust.
+# EN: This manifest configures the package; it is not Rust code.
+# ES: edition selecciona reglas del lenguaje, no la versión del compilador.
+# EN: edition selects language rules, not the compiler version.
+# ES: publish = false evita publicar por accidente este material en crates.io.
+# EN: publish = false prevents accidentally publishing this material to crates.io.
 [package]
 name = "rust-paso-a-paso"
 version = "0.1.0"

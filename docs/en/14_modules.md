@@ -2,6 +2,8 @@
 
 [Español](../es/14_modules.md) · [English](../en/14_modules.md)
 
+[First time using Rust? Read lesson 00](00_start_here.md). Example comments explain statements and symbols where they appear.
+
 ## What you will learn
 
 `mod` organizes code. Items are private by default; `pub` exposes an API. `use` brings names into scope. A module can also live in another file, for example `src/tasks.rs`.
@@ -18,17 +20,26 @@ cargo run --example 14_modules
 ```
 
 ```rust
+// mod creates a namespace; its items are private by default.
 mod learning {
+    // pub lets the parent module call greeting; name is borrowed text.
     pub fn greeting(name: &str) -> String {
+        // The public function can use prefix, which is private within the same module.
         format!("{} {name}", prefix())
     }
+    // 'static means the returned reference is valid for the entire program, as this literal is.
     fn prefix() -> &'static str {
+        // The string literal can be returned by reference; no String allocation is needed.
         "Hello / Hola"
     }
 }
+// Import greeting so we can call it without writing learning:: each time.
 use learning::greeting;
+// fn declares a function; main is the entry point; () means no parameters; { opens its body.
 fn main() {
+    // assert_eq! compares its two arguments and panics if they differ. Here it documents and checks the expected result when main runs.
     assert_eq!(greeting("Rust"), "Hello / Hola Rust");
+    // println! is a macro: ! distinguishes its call from a function. It prints a line; {} formats values, {name} captures a binding, and {:?} uses Debug.
     println!("{}", greeting("Rust"));
 }
 ```

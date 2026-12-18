@@ -1,3 +1,13 @@
+# ES: GitHub Actions ejecuta estos comandos en una máquina Linux al recibir cambios.
+# EN: GitHub Actions runs these commands on a Linux machine when changes arrive.
+# ES: push y pull_request activan las comprobaciones; workflow_dispatch permite iniciarlas manualmente.
+# EN: push and pull_request trigger checks; workflow_dispatch permits manual runs.
+# ES: contents: read concede acceso de lectura al código para estas comprobaciones.
+# EN: contents: read grants read access to the code for these checks.
+# ES: fmt verifica formato; clippy rechaza advertencias; test ejecuta pruebas.
+# EN: fmt checks formatting; clippy rejects warnings; test runs tests.
+# ES: el bucle final ejecuta cada main, incluidos sus assert, que cargo test no ejecuta.
+# EN: the final loop runs each main, including assertions that cargo test does not execute.
 name: Rust lessons
 on: [push, pull_request, workflow_dispatch]
 permissions:

@@ -2,6 +2,8 @@
 
 [Español](../es/06_borrowing.md) · [English](../en/06_borrowing.md)
 
+[¿Primera vez con Rust? Lee la lección 00](00_start_here.md). Los comentarios del ejemplo explican las instrucciones y los símbolos al usarlos.
+
 ## Qué aprenderás
 
 `&T` permite leer sin tomar propiedad. `&mut T` permite modificar. Mientras una referencia mutable está activa, no puedes tener otras referencias al mismo valor. Los préstamos terminan tras su último uso.
@@ -18,16 +20,25 @@ cargo run --example 06_borrowing
 ```
 
 ```rust
+// &str presta una vista de texto; usize es el entero sin signo usado para longitudes e índices.
 fn byte_length(text: &str) -> usize {
+    // Devuelve bytes sin tomar propiedad del texto; aquí la falta de ; devuelve el resultado.
     text.len()
 }
+// &mut presta acceso exclusivo para modificar el String. Sin ->, la función devuelve ().
 fn append_mark(text: &mut String) {
+    // push agrega un char al String prestado; no reemplaza a su propietario.
     text.push('!');
 }
+// fn declara una función; main es el punto de entrada; () indica que no recibe parámetros; { abre su cuerpo.
 fn main() {
+    // El propietario debe declarar mut para permitir después un préstamo mutable.
     let mut text = String::from("Rust");
+    // &text presta el String; Rust adapta &String a &str. Tras la llamada podemos volver a usar text.
     assert_eq!(byte_length(&text), 4);
+    // &mut text crea el préstamo exclusivo durante la llamada; el String original acaba en Rust!.
     append_mark(&mut text);
+    // println! es una macro: ! distingue su llamada de una función. Imprime una línea; {} formatea valores, {nombre} captura un enlace y {:?} usa Debug.
     println!("{text}");
 }
 ```

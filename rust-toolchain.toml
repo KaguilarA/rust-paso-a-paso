@@ -1,3 +1,7 @@
+# ES: rustup usa estas opciones para seleccionar el compilador y las herramientas.
+# EN: rustup uses these options to select the compiler and tools.
+# ES: stable sigue el canal estable; rustfmt da formato y clippy revisa el código.
+# EN: stable follows the stable channel; rustfmt formats code and clippy checks it.
 [toolchain]
 channel = "stable"
 profile = "minimal"

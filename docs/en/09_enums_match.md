@@ -2,6 +2,8 @@
 
 [Español](../es/09_enums_match.md) · [English](../en/09_enums_match.md)
 
+[First time using Rust? Read lesson 00](00_start_here.md). Example comments explain statements and symbols where they appear.
+
 ## What you will learn
 
 An `enum` expresses alternatives and each variant can carry different data. `match` must cover every possibility. This model prevents meaningless states.
@@ -18,21 +20,34 @@ cargo run --example 09_enums_match
 ```
 
 ```rust
+// enum defines alternative variants; a value belongs to only one variant at a time.
 enum Status {
+    // Variant without data: represents a pending task.
     Pending,
+    // This variant carries a u8; the type allows 0..=255 and does not automatically validate a 0..=100 percentage.
     InProgress(u8),
+    // Another variant without data: represents a completed task.
     Done,
 }
+// Receives Status by value: the call takes ownership because we did not implement Copy.
 fn describe(status: Status) -> String {
+    // match inspects the variant; the compiler requires covering every possibility.
     match status {
+        // :: selects the variant; => separates this arm’s pattern from its result.
         Status::Pending => "pending".to_owned(),
+        // The pattern extracts the contained data into percent; the arm produces a String.
         Status::InProgress(percent) => format!("{percent}%"),
+        // Every arm produces the same type, String, so match has one consistent type.
         Status::Done => "done".to_owned(),
     }
 }
+// fn declares a function; main is the entry point; () means no parameters; { opens its body.
 fn main() {
+    // assert_eq! compares its two arguments and panics if they differ. Here it documents and checks the expected result when main runs.
     assert_eq!(describe(Status::Pending), "pending");
+    // assert_eq! compares its two arguments and panics if they differ. Here it documents and checks the expected result when main runs.
     assert_eq!(describe(Status::Done), "done");
+    // println! is a macro: ! distinguishes its call from a function. It prints a line; {} formats values, {name} captures a binding, and {:?} uses Debug.
     println!("{}", describe(Status::InProgress(50)));
 }
 ```

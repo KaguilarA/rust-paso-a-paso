@@ -6,6 +6,8 @@ Learning Rust in public and explaining each concept through small examples. This
 
 Each topic has a Spanish Markdown file, an English Markdown file, and a shared runnable Rust file. No external dependencies.
 
+Start with [Rust from zero](docs/en/00_start_here.md): tools, syntax, your first program, and reading errors. Every example includes ES/EN comments; each lesson shows commented code in its own language.
+
 ## Getting started
 
 Install Rust with [rustup](https://rustup.rs/). From the repository root:

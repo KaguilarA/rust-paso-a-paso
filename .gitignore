@@ -1,3 +1,5 @@
+# ES: Git omite resultados de compilación, copias de respaldo y metadatos del sistema.
+# EN: Git ignores build output, backup copies, and operating-system metadata.
 /target/
 *.rs.bk
 .DS_Store

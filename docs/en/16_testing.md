@@ -2,6 +2,8 @@
 
 [Español](../es/16_testing.md) · [English](../en/16_testing.md)
 
+[First time using Rust? Read lesson 00](00_start_here.md). Example comments explain statements and symbols where they appear.
+
 ## What you will learn
 
 `#[test]` marks a test. `#[cfg(test)]` includes a module only during testing. `assert_eq!` checks results. Test normal and boundary cases; run `cargo test --all-targets` to include examples.
@@ -18,22 +20,36 @@ cargo run --example 16_testing
 ```
 
 ```rust
+// A small function without side effects is easy to check with known inputs.
 fn valid_title(title: &str) -> bool {
+    // trim ignores surrounding whitespace; is_empty checks emptiness; ! negates the bool. No ; returns the result.
     !title.trim().is_empty()
 }
+// fn declares a function; main is the entry point; () means no parameters; { opens its body.
 fn main() {
+    // assert! requires a true boolean expression; false causes a panic and identifies an unmet expectation.
     assert!(valid_title("Learn Rust"));
+    // println! is a macro: ! distinguishes its call from a function. It prints a line; {} formats values, {name} captures a binding, and {:?} uses Debug.
     println!("Run / Ejecuta: cargo test --example 16_testing");
 }
+// Conditional compilation: include this module only when compiling tests.
 #[cfg(test)]
+// Group tests in a module separate from the example’s regular code.
 mod tests {
+    // super refers to the parent module; import the function we want to test from there.
     use super::valid_title;
+    // This attribute registers the next function as a test for cargo test.
     #[test]
+    // The name expresses expected behavior for a valid input.
     fn accepts_a_title() {
+        // assert! requires a true boolean expression; false causes a panic and identifies an unmet expectation.
         assert!(valid_title("Rust"));
     }
+    // This attribute registers the next function as a test for cargo test.
     #[test]
+    // Also test the boundary of an empty string, not just the successful case.
     fn rejects_empty_title() {
+        // Empty input must return false; ! inverts it so assert receives true.
         assert!(!valid_title(""));
     }
 }

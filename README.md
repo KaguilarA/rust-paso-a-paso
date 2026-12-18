@@ -6,6 +6,8 @@ Aprendiendo Rust en público y explicando cada concepto con ejemplos pequeños. 
 
 Cada tema tiene un Markdown en español, otro en inglés y un archivo Rust ejecutable compartido. Sin dependencias externas.
 
+Empieza por [Rust desde cero](docs/es/00_start_here.md): herramientas, sintaxis, primer programa y lectura de errores. Todos los ejemplos incluyen comentarios ES/EN; cada lección muestra el código comentado en su propio idioma.
+
 ## Cómo empezar
 
 Instala Rust con [rustup](https://rustup.rs/). Desde la raíz del repositorio:

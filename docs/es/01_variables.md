@@ -2,6 +2,8 @@
 
 [Español](../es/01_variables.md) · [English](../en/01_variables.md)
 
+[¿Primera vez con Rust? Lee la lección 00](00_start_here.md). Los comentarios del ejemplo explican las instrucciones y los símbolos al usarlos.
+
 ## Qué aprenderás
 
 Declara con `let`. Los enlaces son inmutables salvo que uses `mut`. Shadowing crea un enlace nuevo, incluso de otro tipo. Una constante requiere un tipo explícito.
@@ -18,13 +20,22 @@ cargo run --example 01_variables
 ```
 
 ```rust
+// const define una constante; : u32 exige un entero sin signo de 32 bits; = asigna el valor; ; termina la declaración.
 const LIMIT: u32 = 10;
+
+// fn declara una función; main es el punto de entrada; () indica que no recibe parámetros; { abre su cuerpo.
 fn main() {
+    // let crea un enlace; mut permite reasignarlo. Aquí Rust infiere i32 para el entero.
     let mut count = 1;
+    // += suma y guarda el resultado: equivale a count = count + 1.
     count += 1;
+    // Las comillas dobles crean un literal de texto de tipo &str; label es inmutable.
     let label = "Rust";
+    // Shadowing: un nuevo let oculta el enlace anterior; ahora label es usize y contiene la longitud en bytes.
     let label = label.len();
+    // assert_eq! compara los dos argumentos; si difieren, provoca panic. Aquí documenta y comprueba el resultado esperado al ejecutar main.
     assert_eq!(count, 2);
+    // println! es una macro: ! distingue su llamada de una función. Imprime una línea; {} formatea valores, {nombre} captura un enlace y {:?} usa Debug.
     println!("count={count}, length={label}, limit={LIMIT}");
 }
 ```
