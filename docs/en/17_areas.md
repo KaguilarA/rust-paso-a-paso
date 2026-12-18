@@ -4,9 +4,9 @@
 
 ## What we will build
 
-A program that calculates the area of a square, triangle, circle, and rectangle. Area describes how much space a surface covers; perimeter measures its boundary. If lengths are in meters, area is in square meters (m²).
+An interactive menu program that calculates the area of a square, triangle, circle, and rectangle. Area describes how much space a surface covers; perimeter measures its boundary. If lengths are in meters, area is in square meters (m²).
 
-We will apply variables, functions, parameters, return values, arithmetic, imports, output formatting, and tests. You can start after lesson 03; return to lesson 16 to understand tests. For your first program, read [Rust from zero](00_start_here.md).
+We will apply functions, loops, `match`, `Result`, terminal input, validation, output formatting, and tests. Review lessons 03, 04, 09, 10, and 16 to understand each part. For your first program, read [Rust from zero](00_start_here.md).
 
 ## Formulas and predictions
 
@@ -21,27 +21,47 @@ A triangle’s height is perpendicular to its base; it is not necessarily one of
 
 ## Step by step
 
-1. Write the four formulas on paper and predict results using the table.
-2. Open [17_areas.rs](../../examples/17_areas.rs). Identify each name after `fn`, parameter types after `:`, and return type after `->`.
-3. Notice that each function returns its final expression without `;`. It neither prints nor reads input: it receives dimensions and returns an area.
-4. Find `main`. Its variables hold measurements in meters; each call passes values to a function.
-5. Run the example from the repository root and compare the output.
-6. Change the square’s side to `1.5`, predict `2.25`, and run it again.
-7. Run the tests: they cover all four shapes, zero dimensions, and fractional dimensions.
+1. Run `cargo run --example 17_areas` from the repository root.
+2. Select **1: square**, **2: triangle**, **3: circle**, or **4: rectangle**, then press Enter. Any other choice is requested again.
+3. Enter each requested dimension in meters and press Enter. Use a dot for decimals: `2.5`.
+4. Text, empty input, zero, negatives, NaN, or infinity produce an explanatory message and repeat the same prompt.
+5. After all dimensions are entered, only the selected shape’s area is displayed and the program ends. Run it again to choose another shape.
+6. Open [17_areas.rs](../../examples/17_areas.rs): follow `main` → `run` → `read_positive` → `parse_positive`, followed by the math function.
+7. Run the tests: they cover formulas, validation, all four choices, retries, end of input, and out-of-range areas.
 
 ```sh
 cargo run --example 17_areas
 cargo test --example 17_areas
 ```
 
-## Expected output
+## Example session
+
+Values after each prompt are typed by the user:
 
 ```text
+Áreas / Areas (medidas en metros / measurements in meters)
+1. Cuadrado / Square
+2. Triángulo / Triangle
+3. Círculo / Circle
+4. Rectángulo / Rectangle
+Opción / Choice (1-4): 1
+Lado / Side (m): hello
+Ingresa un número / Enter a number (ejemplo / example: 2.5).
+Lado / Side (m): -4
+La medida debe ser positiva y finita / Measurement must be positive and finite.
+Lado / Side (m): 4
 Cuadrado / Square: 16.00 m²
-Triángulo / Triangle: 9.00 m²
-Círculo / Circle: 12.57 m²
-Rectángulo / Rectangle: 15.00 m²
 ```
+
+## How input works
+
+- `stdin` receives text; `stdout` displays prompts and results. `read_line` reads a line into a mutable `String`.
+- `write!` writes a prompt without a newline; `flush()` makes it visible before waiting for an answer.
+- `trim()` removes surrounding whitespace and the newline. `parse::<f64>()` attempts conversion and returns `Result`, because not every string is a number.
+- `is_finite()` excludes NaN and infinities; `value > 0.0` requires a strictly positive dimension. Neither `0` nor `-0` satisfies this rule.
+- `match` distinguishes `Ok` from `Err`. `loop` repeats the prompt after validation fails; `?` propagates read or write errors.
+- Parameters `&mut impl BufRead` and `&mut impl Write` accept either the real terminal or simulated streams for tests. They are mutable borrows of objects implementing those traits, not copies of the terminal.
+- End of input returns an error and terminates; it is not treated as an invalid number to request forever.
 
 ## Syntax and precision
 
@@ -51,18 +71,21 @@ Rectángulo / Rectangle: 15.00 m²
 - `println!("... {:.2}", area)`: displays two decimals without rounding the stored value. The circle is calculated with `f64` precision and displayed as `12.57`.
 - `(actual - expected).abs() < 1e-10`: compares absolute error against a tolerance of 0.0000000001, suitable for the small values in these tests. One universal tolerance does not suit every magnitude.
 
-## Exercise assumptions
+## Limits and units
 
-Dimensions must be finite, nonnegative, and small enough for calculations to fit in `f64`. Zero represents a degenerate case with zero area. These initial functions **do not validate** negatives, NaN, infinity, or overflow. `f64` also does not express units: mixing centimeters and meters would be a model error even if the code compiles. Output is a calculation from given dimensions, not a sensor measurement or an interactive menu.
+The terminal accepts only finite, strictly positive dimensions. Multiplying valid inputs can still produce infinity or round down to zero due to `f64` limits: the program detects these results and requests the shape’s dimensions again. Scientific notation such as `1e2` is accepted if it passes validation; decimal commas and unit suffixes such as `2m` are rejected.
+
+Formula functions receive numbers already validated by the menu. Their mathematical tests include zero to check formula boundaries; that does not mean the menu accepts zero. `f64` does not represent units, so use meters for every dimension. A very small positive area may display as `0.00` with two-decimal formatting: its calculated value is unchanged.
 
 ## Commented code
 
 ```rust
 // use imports π from the standard library; avoid a homemade approximation such as 3.14.
 use std::f64::consts::PI;
+// BufRead reads lines; Write prints and flushes the output buffer.
+use std::io::{self, BufRead, Write};
 
-// Contract: finite, nonnegative dimensions small enough for their area to fit in f64.
-// This first exercise does not validate inputs; the guide suggests adding Result as an extension.
+// Math functions receive dimensions already validated by the menu.
 
 // fn declares the function; side: f64 accepts a 64-bit float; -> f64 declares the return.
 fn square_area(side: f64) -> f64 {
@@ -88,27 +111,121 @@ fn rectangle_area(width: f64, height: f64) -> f64 {
     width * height
 }
 
-// main starts the example; change these values to experiment, using meters throughout.
-fn main() {
-    // let creates immutable bindings; their names explain the role of each measurement.
-    let side = 4.0;
-    let base = 6.0;
-    let triangle_height = 3.0;
-    let radius = 2.0;
-    let width = 5.0;
-    let rectangle_height = 3.0;
+// Convert text to f64, then check the exercise rules.
+fn parse_positive(input: &str) -> Result<f64, &'static str> {
+    // trim removes whitespace; parse can fail; map_err translates the error; ? propagates it.
+    let value = input
+        .trim()
+        .parse::<f64>()
+        .map_err(|_| "Ingresa un número / Enter a number (ejemplo / example: 2.5).")?;
+    // NaN and infinity can parse as f64, but are invalid measurements; zero is not positive.
+    if !value.is_finite() || value <= 0.0 {
+        return Err(
+            "La medida debe ser positiva y finita / Measurement must be positive and finite.",
+        );
+    }
+    Ok(value)
+}
 
-    // Calls calculate with f64 precision; {:.2} only displays two decimals, without changing the value.
-    println!("Cuadrado / Square: {:.2} m²", square_area(side));
-    println!(
-        "Triángulo / Triangle: {:.2} m²",
-        triangle_area(base, triangle_height)
-    );
-    println!("Círculo / Circle: {:.2} m²", circle_area(radius));
-    println!(
-        "Rectángulo / Rectangle: {:.2} m²",
-        rectangle_area(width, rectangle_height)
-    );
+// Generics allow using the actual terminal or simulated input in tests.
+fn read_line(
+    input: &mut impl BufRead,
+    output: &mut impl Write,
+    prompt: &str,
+) -> io::Result<String> {
+    // write! adds no newline; flush shows the prompt before waiting for an answer.
+    write!(output, "{prompt}")?;
+    output.flush()?;
+    let mut line = String::new();
+    // Zero bytes means end of input; exiting avoids looping forever when stdin closes.
+    if input.read_line(&mut line)? == 0 {
+        return Err(io::Error::new(
+            io::ErrorKind::UnexpectedEof,
+            "Entrada cerrada / Input closed",
+        ));
+    }
+    Ok(line)
+}
+
+// Repeat the prompt until a positive number is entered; actual read errors propagate.
+fn read_positive(
+    input: &mut impl BufRead,
+    output: &mut impl Write,
+    prompt: &str,
+) -> io::Result<f64> {
+    loop {
+        let line = read_line(input, output, prompt)?;
+        match parse_positive(&line) {
+            Ok(value) => return Ok(value),
+            Err(message) => writeln!(output, "{message}")?,
+        }
+    }
+}
+
+// io::Result expresses input/output failures; invalid menu choices are requested again.
+fn run(input: &mut impl BufRead, output: &mut impl Write) -> io::Result<()> {
+    writeln!(
+        output,
+        "Áreas / Areas (medidas en metros / measurements in meters)"
+    )?;
+    writeln!(
+        output,
+        "1. Cuadrado / Square\n2. Triángulo / Triangle\n3. Círculo / Circle\n4. Rectángulo / Rectangle"
+    )?;
+    // Only these four strings are valid choices; trim allows surrounding whitespace.
+    let choice = loop {
+        let line = read_line(input, output, "Opción / Choice (1-4): ")?;
+        match line.trim() {
+            "1" | "2" | "3" | "4" => break line.trim().to_owned(),
+            _ => writeln!(output, "Opción inválida / Invalid choice: 1, 2, 3, 4.")?,
+        }
+    };
+
+    // A match selects which dimensions to request and which formula to use; calculate only the chosen shape.
+    loop {
+        let (name, area) = match choice.as_str() {
+            "1" => {
+                let side = read_positive(input, output, "Lado / Side (m): ")?;
+                ("Cuadrado / Square", square_area(side))
+            }
+            "2" => {
+                let base = read_positive(input, output, "Base (m): ")?;
+                let height = read_positive(
+                    input,
+                    output,
+                    "Altura perpendicular / Perpendicular height (m): ",
+                )?;
+                ("Triángulo / Triangle", triangle_area(base, height))
+            }
+            "3" => {
+                let radius = read_positive(input, output, "Radio / Radius (m): ")?;
+                ("Círculo / Circle", circle_area(radius))
+            }
+            "4" => {
+                let width = read_positive(input, output, "Ancho / Width (m): ")?;
+                let height = read_positive(input, output, "Altura / Height (m): ")?;
+                ("Rectángulo / Rectangle", rectangle_area(width, height))
+            }
+            // Earlier validation guarantees we never reach this arm.
+            _ => unreachable!("validated menu choice"),
+        };
+        // Even with finite inputs, multiplication can overflow or round down to zero.
+        if !area.is_finite() || area <= 0.0 {
+            writeln!(
+                output,
+                "Área fuera de rango; ingresa otras medidas / Area out of range; enter other dimensions."
+            )?;
+            continue;
+        }
+        // {:.2} displays two decimals without changing the calculated value; then the program ends.
+        writeln!(output, "{name}: {area:.2} m²")?;
+        return Ok(());
+    }
+}
+
+// main connects the reusable flow to stdin/stdout; lock keeps access to both throughout the session.
+fn main() -> io::Result<()> {
+    run(&mut io::stdin().lock(), &mut io::stdout().lock())
 }
 
 // This module is only compiled with cargo test, not when normally running main.
@@ -170,16 +287,75 @@ mod tests {
         assert_close(circle_area(0.5), 0.785_398_163_397_448_3);
         assert_close(rectangle_area(2.5, 1.5), 3.75);
     }
+
+    // Check validation using classes of invalid input, not just a happy-path example.
+    #[test]
+    fn rejects_invalid_measurements() {
+        for input in [
+            "", " ", "hello", "2m", "2,5", "0", "-0", "-2.5", "NaN", "inf", "-inf", "1e999",
+        ] {
+            assert!(super::parse_positive(input).is_err(), "accepted {input:?}");
+        }
+        assert_close(super::parse_positive(" 2.5 ").unwrap(), 2.5);
+    }
+
+    // Cursor simulates stdin and Vec captures stdout; test all four complete menu routes.
+    #[test]
+    fn menu_calculates_each_shape() {
+        for (input, expected) in [
+            ("1\n4\n", "Cuadrado / Square: 16.00 m²"),
+            ("2\n6\n3\n", "Triángulo / Triangle: 9.00 m²"),
+            ("3\n2\n", "Círculo / Circle: 12.57 m²"),
+            ("4\n5\n3\n", "Rectángulo / Rectangle: 15.00 m²"),
+        ] {
+            let mut output = Vec::new();
+            super::run(&mut std::io::Cursor::new(input), &mut output).unwrap();
+            assert!(String::from_utf8(output).unwrap().contains(expected));
+        }
+    }
+
+    // An invalid answer neither terminates the program nor consumes the next valid measurement.
+    #[test]
+    fn menu_retries_invalid_choices_and_measurements() {
+        let input = "hello\n0\n5\n1.0\n1\nno\n0\n-2\nNaN\ninf\n2.5\n";
+        let mut output = Vec::new();
+        super::run(&mut std::io::Cursor::new(input), &mut output).unwrap();
+        let output = String::from_utf8(output).unwrap();
+        assert_eq!(output.matches("Invalid choice").count(), 4);
+        assert_eq!(output.matches("Enter a number").count(), 1);
+        assert_eq!(output.matches("positive and finite").count(), 4);
+        assert!(output.contains("Cuadrado / Square: 6.25 m²"));
+    }
+
+    // If stdin closes at the menu or during measurements, return an error without an infinite loop.
+    #[test]
+    fn closed_input_returns_an_error() {
+        for input in ["", "1\n", "2\n6\n"] {
+            let error = super::run(&mut std::io::Cursor::new(input), &mut Vec::new()).unwrap_err();
+            assert_eq!(error.kind(), std::io::ErrorKind::UnexpectedEof);
+        }
+    }
+
+    // Do not display infinity or zero caused by range limits; request dimensions again.
+    #[test]
+    fn retries_unrepresentable_area() {
+        for input in ["1\n1e308\n4\n", "1\n1e-300\n4\n"] {
+            let mut output = Vec::new();
+            super::run(&mut std::io::Cursor::new(input), &mut output).unwrap();
+            let output = String::from_utf8(output).unwrap();
+            assert!(output.contains("Area out of range"));
+            assert!(output.contains("Cuadrado / Square: 16.00 m²"));
+        }
+    }
 }
 ```
 
 ## Further challenges
 
-1. Before changing code, predict all four areas if you double every dimension. Check that each area quadruples.
-2. Add tests for a circle of radius `1.0` and a rectangle of `2.5` by `4.0`.
-3. Write a function that accepts a diameter and calls `circle_area` with half of it.
-4. After lesson 10, return `Result<f64, ...>` and reject negative or nonfinite dimensions and nonfinite results. Add tests for them.
-5. After studying structs, enums, and methods, model all four shapes with an `enum Shape` and an `area(&self)` method using `match`.
-6. As an extension, read dimensions from the terminal and handle errors when parsing numbers.
+1. Run all four choices and confirm the table’s results. Double every dimension and check that the area quadruples.
+2. Enter `hello`, an empty line, `0`, `-2`, `NaN`, and `inf`, and explain which validation step rejects each.
+3. Add a choice for calculating from a circle’s diameter, halving it before calling `circle_area`.
+4. Model the shapes using `enum Shape` and an `area(&self)` method.
+5. Add a prompt to repeat calculations without restarting the program, along with tests.
 
 [← Tests](16_testing.md) · [Index](../../README.en.md)

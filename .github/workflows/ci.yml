@@ -26,5 +26,11 @@ jobs:
         shell: bash
         run: |
           for example in examples/*.rs; do
-            cargo run --example "$(basename "$example" .rs)"
+            # ES: El menú interactivo recibe una selección y una medida simuladas.
+            # EN: Feed the interactive menu a simulated choice and measurement.
+            if [[ "$(basename "$example" .rs)" == "17_areas" ]]; then
+              printf '1\n4\n' | cargo run --example 17_areas
+            else
+              cargo run --example "$(basename "$example" .rs)"
+            fi
           done

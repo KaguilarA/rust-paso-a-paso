@@ -77,7 +77,7 @@ Sigue las lecciones en orden. Lee, predice la salida, ejecuta, cambia algo y exp
 
 ## Ejercicio práctico: áreas
 
-Calcula áreas de **cuadrado, triángulo, círculo y rectángulo** con funciones, `f64` y la constante π. La [guía paso a paso](docs/es/17_areas.md) incluye fórmulas, resultados esperados y retos.
+Selecciona **1: cuadrado, 2: triángulo, 3: círculo o 4: rectángulo** en un menú de terminal e ingresa sus medidas. Valida números finitos y estrictamente positivos, repite entradas inválidas y calcula el área con `f64` y π. La [guía paso a paso](docs/es/17_areas.md) incluye fórmulas, resultados esperados y retos.
 
 ```sh
 cargo run --example 17_areas

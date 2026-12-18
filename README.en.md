@@ -77,7 +77,7 @@ Follow the lessons in order. Read, predict the output, run, change something, an
 
 ## Practical exercise: areas
 
-Calculate areas of a **square, triangle, circle, and rectangle** using functions, `f64`, and π. The [step-by-step guide](docs/en/17_areas.md) includes formulas, expected results, and challenges.
+Select **1: square, 2: triangle, 3: circle, or 4: rectangle** in a terminal menu and enter its dimensions. It validates finite, strictly positive numbers, retries invalid input, and calculates the area using `f64` and π. The [step-by-step guide](docs/en/17_areas.md) includes formulas, expected results, and challenges.
 
 ```sh
 cargo run --example 17_areas
