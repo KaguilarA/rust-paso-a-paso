@@ -61,4 +61,4 @@ Añade un caso para un título formado solo por espacios.
 
 Explica con tus palabras qué cambió y qué mensaje del compilador te ayudó. No hace falta resolverlo a la primera.
 
-[← Índice](../../README.md)
+[← Índice](../../README.md) · [Siguiente: áreas →](17_areas.md)

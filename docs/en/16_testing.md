@@ -61,4 +61,4 @@ Add a case for a title containing only whitespace.
 
 Explain in your own words what changed and which compiler message helped you. You do not need to get it right on the first try.
 
-[← Index](../../README.en.md)
+[← Index](../../README.en.md) · [Next: areas →](17_areas.md)
