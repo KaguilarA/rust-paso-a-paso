@@ -41,12 +41,14 @@ Si vienes de JS/TS, `let` de Rust es inmutable salvo que agregues `mut`; no se c
 
 Aprender Rust requiere tiempo: ownership, lifetimes y errores de compilación pueden resultar nuevos. La compilación y el ecosistema de cada dominio también influyen. Para interfaces web JS/TS sigue ofreciendo integración directa con el navegador; Java y Python tienen sus propias fortalezas. Elegir Rust depende del proyecto, el equipo y los requisitos; no implica que siempre sea más rápido o más adecuado.
 
+[Guía para ejecutar cada lección](GUIA_EJECUCION.md). Cada carpeta `example/leccionN_tema/` reúne `_tema.rs`, `_tema.md` y `_tema.en.md`; la guía de cada lección detalla los objetivos que estamos enseñando.
+
 ## Cómo empezar
 
 Instala Rust con [rustup](https://rustup.rs/). Desde la raíz del repositorio:
 
 ```sh
-cargo run --example 01_variables
+cargo run --example leccion1_variables
 cargo check --all-targets
 cargo test --all-targets
 ```
@@ -57,31 +59,31 @@ Sigue las lecciones en orden. Lee, predice la salida, ejecuta, cambia algo y exp
 
 | Paso | Tema | Ejemplo |
 | --- | --- | --- |
-| 01 | [Variables y mutabilidad](docs/es/01_variables.md) | [01_variables.rs](examples/01_variables.rs) |
-| 02 | [Tipos de datos](docs/es/02_types.md) | [02_types.rs](examples/02_types.rs) |
-| 03 | [Funciones y expresiones](docs/es/03_functions.md) | [03_functions.rs](examples/03_functions.rs) |
-| 04 | [Condiciones y bucles](docs/es/04_control_flow.md) | [04_control_flow.rs](examples/04_control_flow.rs) |
-| 05 | [Ownership y movimientos](docs/es/05_ownership.md) | [05_ownership.rs](examples/05_ownership.rs) |
-| 06 | [Referencias y préstamos](docs/es/06_borrowing.md) | [06_borrowing.rs](examples/06_borrowing.rs) |
-| 07 | [Strings y slices](docs/es/07_strings_slices.md) | [07_strings_slices.rs](examples/07_strings_slices.rs) |
-| 08 | [Modelos de datos: structs y métodos](docs/es/08_data_models.md) | [08_data_models.rs](examples/08_data_models.rs) |
-| 09 | [Enums y pattern matching](docs/es/09_enums_match.md) | [09_enums_match.rs](examples/09_enums_match.rs) |
-| 10 | [Ausencias y errores](docs/es/10_option_result.md) | [10_option_result.rs](examples/10_option_result.rs) |
-| 11 | [Colecciones](docs/es/11_collections.md) | [11_collections.rs](examples/11_collections.rs) |
-| 12 | [Traits y genéricos](docs/es/12_traits_generics.md) | [12_traits_generics.rs](examples/12_traits_generics.rs) |
-| 13 | [Iteradores y closures](docs/es/13_iterators_closures.md) | [13_iterators_closures.rs](examples/13_iterators_closures.rs) |
-| 14 | [Módulos y visibilidad](docs/es/14_modules.md) | [14_modules.rs](examples/14_modules.rs) |
-| 15 | [Lifetimes de referencias](docs/es/15_lifetimes.md) | [15_lifetimes.rs](examples/15_lifetimes.rs) |
-| 16 | [Pruebas unitarias](docs/es/16_testing.md) | [16_testing.rs](examples/16_testing.rs) |
-| 17 | [Ejercicio: áreas de figuras](docs/es/17_areas.md) | [17_areas.rs](examples/17_areas.rs) |
+| 01 | [Variables y mutabilidad](example/leccion1_variables/_variables.md) | [_variables.rs](example/leccion1_variables/_variables.rs) |
+| 02 | [Tipos de datos](example/leccion2_types/_types.md) | [_types.rs](example/leccion2_types/_types.rs) |
+| 03 | [Funciones y expresiones](example/leccion3_functions/_functions.md) | [_functions.rs](example/leccion3_functions/_functions.rs) |
+| 04 | [Condiciones y bucles](example/leccion4_control_flow/_control_flow.md) | [_control_flow.rs](example/leccion4_control_flow/_control_flow.rs) |
+| 05 | [Ownership y movimientos](example/leccion5_ownership/_ownership.md) | [_ownership.rs](example/leccion5_ownership/_ownership.rs) |
+| 06 | [Referencias y préstamos](example/leccion6_borrowing/_borrowing.md) | [_borrowing.rs](example/leccion6_borrowing/_borrowing.rs) |
+| 07 | [Strings y slices](example/leccion7_strings_slices/_strings_slices.md) | [_strings_slices.rs](example/leccion7_strings_slices/_strings_slices.rs) |
+| 08 | [Modelos de datos: structs y métodos](example/leccion8_data_models/_data_models.md) | [_data_models.rs](example/leccion8_data_models/_data_models.rs) |
+| 09 | [Enums y pattern matching](example/leccion9_enums_match/_enums_match.md) | [_enums_match.rs](example/leccion9_enums_match/_enums_match.rs) |
+| 10 | [Ausencias y errores](example/leccion10_option_result/_option_result.md) | [_option_result.rs](example/leccion10_option_result/_option_result.rs) |
+| 11 | [Colecciones](example/leccion11_collections/_collections.md) | [_collections.rs](example/leccion11_collections/_collections.rs) |
+| 12 | [Traits y genéricos](example/leccion12_traits_generics/_traits_generics.md) | [_traits_generics.rs](example/leccion12_traits_generics/_traits_generics.rs) |
+| 13 | [Iteradores y closures](example/leccion13_iterators_closures/_iterators_closures.md) | [_iterators_closures.rs](example/leccion13_iterators_closures/_iterators_closures.rs) |
+| 14 | [Módulos y visibilidad](example/leccion14_modules/_modules.md) | [_modules.rs](example/leccion14_modules/_modules.rs) |
+| 15 | [Lifetimes de referencias](example/leccion15_lifetimes/_lifetimes.md) | [_lifetimes.rs](example/leccion15_lifetimes/_lifetimes.rs) |
+| 16 | [Pruebas unitarias](example/leccion16_testing/_testing.md) | [_testing.rs](example/leccion16_testing/_testing.rs) |
+| 17 | [Ejercicio: áreas de figuras](example/leccion17_areas/_areas.md) | [_areas.rs](example/leccion17_areas/_areas.rs) |
 
 ## Ejercicio práctico: áreas
 
-Selecciona **1: cuadrado, 2: triángulo, 3: círculo o 4: rectángulo** en un menú de terminal e ingresa sus medidas. Valida números finitos y estrictamente positivos, repite entradas inválidas y calcula el área con `f64` y π. La [guía paso a paso](docs/es/17_areas.md) incluye fórmulas, resultados esperados y retos.
+Selecciona **1: cuadrado, 2: triángulo, 3: círculo o 4: rectángulo** en un menú de terminal e ingresa sus medidas. Valida números finitos y estrictamente positivos, repite entradas inválidas y calcula el área con `f64` y π. La [guía paso a paso](example/leccion17_areas/_areas.md) incluye fórmulas, resultados esperados y retos.
 
 ```sh
-cargo run --example 17_areas
-cargo test --example 17_areas
+cargo run --example leccion17_areas
+cargo test --example leccion17_areas
 ```
 
 ## Mi práctica

@@ -3,4 +3,4 @@
 //! ES: Los comentarios //! documentan el módulo contenedor; /// documentaría un elemento.
 //! EN: //! comments document the enclosing module; /// would document an item.
 //! Rust paso a paso / Rust step by step.
-//! Run the independent lessons with `cargo run --example 01_variables`.
+//! Run the independent lessons with `cargo run --example leccion1_variables`.

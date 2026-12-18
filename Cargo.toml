@@ -5,8 +5,82 @@
 # ES: publish = false evita publicar por accidente este material en crates.io.
 # EN: publish = false prevents accidentally publishing this material to crates.io.
 [package]
+# ES: Registramos ejemplos de carpetas propias en vez de usar examples/.
+# EN: Register examples in custom folders instead of using examples/.
+autoexamples = false
 name = "rust-paso-a-paso"
 version = "0.1.0"
 edition = "2024"
 publish = false
 description = "Learning Rust in public, one bilingual lesson at a time"
+
+# ES: name conserva el comando; path indica el archivo que compila Cargo.
+# EN: name preserves the command; path identifies the file Cargo compiles.
+
+[[example]]
+name = "leccion1_variables"
+path = "example/leccion1_variables/_variables.rs"
+
+[[example]]
+name = "leccion2_types"
+path = "example/leccion2_types/_types.rs"
+
+[[example]]
+name = "leccion3_functions"
+path = "example/leccion3_functions/_functions.rs"
+
+[[example]]
+name = "leccion4_control_flow"
+path = "example/leccion4_control_flow/_control_flow.rs"
+
+[[example]]
+name = "leccion5_ownership"
+path = "example/leccion5_ownership/_ownership.rs"
+
+[[example]]
+name = "leccion6_borrowing"
+path = "example/leccion6_borrowing/_borrowing.rs"
+
+[[example]]
+name = "leccion7_strings_slices"
+path = "example/leccion7_strings_slices/_strings_slices.rs"
+
+[[example]]
+name = "leccion8_data_models"
+path = "example/leccion8_data_models/_data_models.rs"
+
+[[example]]
+name = "leccion9_enums_match"
+path = "example/leccion9_enums_match/_enums_match.rs"
+
+[[example]]
+name = "leccion10_option_result"
+path = "example/leccion10_option_result/_option_result.rs"
+
+[[example]]
+name = "leccion11_collections"
+path = "example/leccion11_collections/_collections.rs"
+
+[[example]]
+name = "leccion12_traits_generics"
+path = "example/leccion12_traits_generics/_traits_generics.rs"
+
+[[example]]
+name = "leccion13_iterators_closures"
+path = "example/leccion13_iterators_closures/_iterators_closures.rs"
+
+[[example]]
+name = "leccion14_modules"
+path = "example/leccion14_modules/_modules.rs"
+
+[[example]]
+name = "leccion15_lifetimes"
+path = "example/leccion15_lifetimes/_lifetimes.rs"
+
+[[example]]
+name = "leccion16_testing"
+path = "example/leccion16_testing/_testing.rs"
+
+[[example]]
+name = "leccion17_areas"
+path = "example/leccion17_areas/_areas.rs"

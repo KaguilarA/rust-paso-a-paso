@@ -1,6 +1,6 @@
 # 00. Rust from zero: reading and running code
 
-[Español](../es/00_start_here.md) · [English](../en/00_start_here.md)
+[Español](../es/00_start_here.md) · [English](00_start_here.md)
 
 ## What Rust is
 
@@ -25,10 +25,10 @@ cd C:\Users\kevin\Repositories\rust-paso-a-paso
 rustc --version
 cargo --version
 # Compile and run just the first lesson.
-cargo run --example 01_variables
+cargo run --example leccion1_variables
 ```
 
-`--example` selects a file in `examples/` by name without `.rs`. Each example has its own `main`: these are independent programs. This repository has no default program for `cargo run` without arguments.
+`--example` selects a file in `example/` by its target name registered in `Cargo.toml`. Each example has its own `main`: these are independent programs. This repository has no default program for `cargo run` without arguments.
 
 ## Your first program, symbol by symbol
 
@@ -88,8 +88,8 @@ Try removing `mut` in the first lesson and see why reassignment fails. Restore i
 - `Cargo.lock`: versions resolved by Cargo; generated rather than edited as a lesson.
 - `rust-toolchain.toml`: selects the project’s channel and tools.
 - `src/lib.rs`: library root; here it points you to the examples.
-- `examples/*.rs`: independent programs with comments in both languages.
-- `docs/es/` and `docs/en/`: explanations and commented code in your chosen language.
+- `example/leccionN_tema/_tema.rs`: independent programs with comments in both languages.
+- `example/leccionN_topic/_topic.md` and `_<topic>.en.md`: Spanish and English guides next to code; `docs/` keeps the introduction and learning log.
 - `.github/workflows/ci.yml`: checks GitHub runs; this is YAML.
 - `target/`: build output; ignored by Git.
 
@@ -97,4 +97,4 @@ Try removing `mut` in the first lesson and see why reassignment fails. Restore i
 
 Read a signature or declaration aloud. Explain the type and who owns or borrows each value as those concepts appear. Predict the outcome before running. Change one thing at a time and use the compiler to check your explanation. ES and EN lines explain the same operation: they are not two separate instructions.
 
-[Index](../../README.en.md) · [First lesson →](01_variables.md)
+[Index](../../README.en.md) · [First lesson →](../../example/leccion1_variables/_variables.en.md)

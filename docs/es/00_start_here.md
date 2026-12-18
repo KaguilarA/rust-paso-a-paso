@@ -1,6 +1,6 @@
 # 00. Rust desde cero: cómo leer y ejecutar código
 
-[Español](../es/00_start_here.md) · [English](../en/00_start_here.md)
+[Español](00_start_here.md) · [English](../en/00_start_here.md)
 
 ## Qué es Rust
 
@@ -25,10 +25,10 @@ cd C:\Users\kevin\Repositories\rust-paso-a-paso
 rustc --version
 cargo --version
 # Compila y ejecuta solo la primera lección.
-cargo run --example 01_variables
+cargo run --example leccion1_variables
 ```
 
-`--example` selecciona un archivo de `examples/` por su nombre sin `.rs`. Cada ejemplo tiene su propio `main`: son programas independientes. Este repositorio no tiene un programa predeterminado para `cargo run` sin argumentos.
+`--example` selecciona un archivo de `example/` por el nombre registrado en `Cargo.toml`. Cada ejemplo tiene su propio `main`: son programas independientes. Este repositorio no tiene un programa predeterminado para `cargo run` sin argumentos.
 
 ## Tu primer programa, símbolo por símbolo
 
@@ -88,8 +88,8 @@ Prueba quitar `mut` de la primera lección y observa por qué falla la reasignac
 - `Cargo.lock`: versiones resueltas por Cargo; es generado, no se edita como una lección.
 - `rust-toolchain.toml`: selecciona el canal y las herramientas del proyecto.
 - `src/lib.rs`: raíz de la biblioteca; aquí orienta hacia los ejemplos.
-- `examples/*.rs`: programas independientes, con comentarios en ambos idiomas.
-- `docs/es/` y `docs/en/`: explicaciones y código comentado en el idioma elegido.
+- `example/leccionN_tema/_tema.rs`: programas independientes, con comentarios en ambos idiomas.
+- `example/leccionN_tema/_tema.md` y `_<tema>.en.md`: guías en español e inglés junto al código; `docs/` conserva la introducción y la bitácora.
 - `.github/workflows/ci.yml`: comprobaciones que GitHub ejecuta; es YAML.
 - `target/`: resultados de compilación; Git lo ignora.
 
@@ -97,4 +97,4 @@ Prueba quitar `mut` de la primera lección y observa por qué falla la reasignac
 
 Lee la firma o declaración en voz alta. Explica el tipo y quién posee o presta cada dato cuando ese concepto aparezca. Predice el resultado antes de ejecutar. Cambia una sola cosa y usa el compilador para comprobar tu explicación. Las líneas ES y EN explican la misma operación: no son dos instrucciones diferentes.
 
-[Índice](../../README.md) · [Primera lección →](01_variables.md)
+[Índice](../../README.md) · [Primera lección →](../../example/leccion1_variables/_variables.md)
