@@ -88,3 +88,7 @@ path = "example/leccion17_areas/_areas.rs"
 [[example]]
 name = "leccion18_oop_vs_dop"
 path = "example/leccion18_oop_vs_dop/_oop_vs_dop.rs"
+
+[[example]]
+name = "leccion19_memory"
+path = "example/leccion19_memory/_memory.rs"

@@ -76,7 +76,8 @@ Sigue las lecciones en orden. Lee, predice la salida, ejecuta, cambia algo y exp
 | 15 | [Lifetimes de referencias](example/leccion15_lifetimes/_lifetimes.md) | [_lifetimes.rs](example/leccion15_lifetimes/_lifetimes.rs) |
 | 16 | [Pruebas unitarias](example/leccion16_testing/_testing.md) | [_testing.rs](example/leccion16_testing/_testing.rs) |
 | 17 | [Ejercicio: áreas de figuras](example/leccion17_areas/_areas.md) | [_areas.rs](example/leccion17_areas/_areas.rs) |
-| [OOP vs DOP en Rust](example/leccion18_oop_vs_dop/_oop_vs_dop.md) | [_oop_vs_dop.rs](example/leccion18_oop_vs_dop/_oop_vs_dop.rs) |
+| 18 | [OOP vs DOP](example/leccion18_oop_vs_dop/_oop_vs_dop.md) | [_oop_vs_dop.rs](example/leccion18_oop_vs_dop/_oop_vs_dop.rs) |
+| 19 | [Memoria y Drop](example/leccion19_memory/_memory.md) | [_memory.rs](example/leccion19_memory/_memory.rs) |
 
 ## Ejercicio práctico: áreas
 
@@ -110,3 +111,7 @@ GitHub Actions comprueba formato, Clippy, pruebas y ejecución de todos los ejem
 ## Orientación a objetos
 
 [OOP vs DOP en Rust](example/leccion18_oop_vs_dop/_oop_vs_dop.md) explica encapsulación, polimorfismo y composición, con ejemplos y límites propios del lenguaje.
+
+## Memoria y recursos
+
+[Garbage collector y limpieza de memoria](MEMORIA.md) explica qué hace el runtime y qué debes liberar explícitamente.

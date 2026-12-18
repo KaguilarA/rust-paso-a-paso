@@ -14,7 +14,7 @@ cargo --version
 
 The first run builds the example. Run commands from the root rather than a lesson directory. Each `main` is independent.
 
-## Run all 18 lessons
+## Run all 19 lessons
 
 | Lesson and teaching guide | Command from the root |
 | --- | --- |
@@ -36,6 +36,7 @@ The first run builds the example. Run commands from the root rather than a lesso
 | [16. Unit tests](example/leccion16_testing/_testing.en.md) | `cargo run --example leccion16_testing` |
 | [17. Exercise: shape areas](example/leccion17_areas/_areas.en.md) | `cargo run --example leccion17_areas` |
 | leccion18_oop_vs_dop | `cargo run --example leccion18_oop_vs_dop` |
+| leccion19_memory | `cargo run --example leccion19_memory` |
 
 Lessons 1–16 print results and end without requesting input. Lesson 17 is interactive: enter `1` square, `2` triangle, `3` circle, or `4` rectangle and press Enter. Supply positive dimensions in meters with a decimal dot (such as `2.5`). Invalid input is requested again. It ends after displaying the area; run it again for another calculation.
 

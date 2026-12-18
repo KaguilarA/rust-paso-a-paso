@@ -14,7 +14,7 @@ cargo --version
 
 La primera ejecución compila el ejemplo. No ejecutes los comandos desde la carpeta de una lección: usa siempre la raíz. Cada `main` es independiente.
 
-## Ejecutar las 18 lecciones
+## Ejecutar las 19 lecciones
 
 | Lección y guía de enseñanza | Comando desde la raíz |
 | --- | --- |
@@ -36,6 +36,7 @@ La primera ejecución compila el ejemplo. No ejecutes los comandos desde la carp
 | [16. Pruebas unitarias](example/leccion16_testing/_testing.md) | `cargo run --example leccion16_testing` |
 | [17. Ejercicio: áreas de figuras](example/leccion17_areas/_areas.md) | `cargo run --example leccion17_areas` |
 | leccion18_oop_vs_dop | `cargo run --example leccion18_oop_vs_dop` |
+| leccion19_memory | `cargo run --example leccion19_memory` |
 
 Las lecciones 1–16 imprimen resultados y terminan sin pedir datos. La 17 es interactiva: selecciona `1` cuadrado, `2` triángulo, `3` círculo o `4` rectángulo y pulsa Enter. Introduce las medidas positivas en metros con punto decimal (por ejemplo `2.5`). Las entradas inválidas se vuelven a pedir. Al mostrar el área termina; ejecútala de nuevo para otro cálculo.
 
