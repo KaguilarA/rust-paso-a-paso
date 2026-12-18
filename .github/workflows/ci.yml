@@ -1,0 +1,20 @@
+name: Rust lessons
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install stable Rust
+        run: rustup toolchain install stable --profile minimal --component rustfmt --component clippy
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test --all-targets
+      - name: Run each lesson
+        shell: bash
+        run: |
+          for example in examples/*.rs; do
+            cargo run --example "$(basename "$example" .rs)"
+          done

@@ -1,0 +1,6 @@
+[package]
+name = "rust-paso-a-paso"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Learning Rust in public, one bilingual lesson at a time"
