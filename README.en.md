@@ -76,6 +76,7 @@ Follow the lessons in order. Read, predict the output, run, change something, an
 | 15 | [Reference lifetimes](example/leccion15_lifetimes/_lifetimes.en.md) | [_lifetimes.rs](example/leccion15_lifetimes/_lifetimes.rs) |
 | 16 | [Unit tests](example/leccion16_testing/_testing.en.md) | [_testing.rs](example/leccion16_testing/_testing.rs) |
 | 17 | [Exercise: shape areas](example/leccion17_areas/_areas.en.md) | [_areas.rs](example/leccion17_areas/_areas.rs) |
+| [OOP versus DOP in Rust](example/leccion18_oop_vs_dop/_oop_vs_dop.en.md) | [_oop_vs_dop.rs](example/leccion18_oop_vs_dop/_oop_vs_dop.rs) |
 
 ## Practical exercise: areas
 
@@ -105,3 +106,7 @@ GitHub Actions checks formatting, Clippy, tests, and execution of every example.
 - [The Rust Programming Language](https://doc.rust-lang.org/book/)
 - [Rust by Example](https://doc.rust-lang.org/rust-by-example/)
 - [Rust standard library](https://doc.rust-lang.org/std/)
+
+## Object orientation
+
+[OOP versus DOP in Rust](example/leccion18_oop_vs_dop/_oop_vs_dop.en.md) explains encapsulation, polymorphism, and composition with language-specific examples and limitations.

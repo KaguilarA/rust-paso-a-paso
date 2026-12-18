@@ -25,7 +25,7 @@ jobs:
       - name: Run each lesson
         shell: bash
         run: |
-          for lesson in leccion1_variables leccion2_types leccion3_functions leccion4_control_flow leccion5_ownership leccion6_borrowing leccion7_strings_slices leccion8_data_models leccion9_enums_match leccion10_option_result leccion11_collections leccion12_traits_generics leccion13_iterators_closures leccion14_modules leccion15_lifetimes leccion16_testing leccion17_areas; do
+          for lesson in leccion1_variables leccion2_types leccion3_functions leccion4_control_flow leccion5_ownership leccion6_borrowing leccion7_strings_slices leccion8_data_models leccion9_enums_match leccion10_option_result leccion11_collections leccion12_traits_generics leccion13_iterators_closures leccion14_modules leccion15_lifetimes leccion16_testing leccion17_areas leccion18_oop_vs_dop; do
             # ES: El menú interactivo recibe una selección y una medida simuladas.
             # EN: Feed the interactive menu a simulated choice and measurement.
             if [[ "$lesson" == "leccion17_areas" ]]; then
